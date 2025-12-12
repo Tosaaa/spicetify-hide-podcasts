@@ -7,7 +7,7 @@ $audiobookShelfIds:
 // IDs for podcasts (href="/section/ID")
 $podcastShelfIds:
 '0JQ5DAnM3wGh0gz1MXnu4i', // Spotify Original Podcasts
-'0JQ5DAnM3wGh0gz1MXnu9e', // Episodes For You
+'0JQ5DAnM3wGh0gz1MXnuhz', // Episodes you might like
 '0JQ5DAnM3wGh0gz1MXnuk0', // Geopolitical Analysis Episodes For You
 '0JQ5DAnM3wGh0gz1MXnuk1', // Media Scrutiny Episodes For You
 '0JQ5DAnM3wGh0gz1MXnuk2', // UK Politics Episodes For You
@@ -62,12 +62,18 @@ $podcastShelfIds:
     .main-shelf-shelf:has(a[href*="#{$shelfId}"]) {
       @include hide-display();
     }
+
+    // Newer home layout renders shelves as carousels
+    section[data-shelf="carousel"]:has(a[href="/section/#{$shelfId}"]),
+    section[data-shelf="carousel"]:has(a[href*="/section/#{$shelfId}"]) {
+      @include hide-display();
+    }
   }
 
   // Podcasts categories on search page
   // Old style
   .x-categoryCard-CategoryCard[href="/genre/podcasts-web"],
-  // == (Spotify 1.2.26.1187.g36b715a1) ==
+  // == (Spotify 1.2.78.418.gaeeb5ebd) ==
   // "Podcasts"
   .x-categoryCard-CategoryCard[href="/genre/0JQ5DArNBzkmxXHCqFLx2J"],
   // "Podcast Charts"
@@ -77,7 +83,11 @@ $podcastShelfIds:
   // "Documentary"
   .x-categoryCard-CategoryCard[href="/genre/0JQ5IMCbQBLjfX9OdDrA5X"],
   // "Comedy"
-  .x-categoryCard-CategoryCard[href="/genre/0JQ5IMCbQBLyUJhSxhaPc6"] {
+  .x-categoryCard-CategoryCard[href="/genre/0JQ5IMCbQBLyUJhSxhaPc6"],
+  // "Episodes you might like"
+  .x-categoryCard-CategoryCard[href="/section/0JQ5DAnM3wGh0gz1MXnuhz"],
+  // "Shows to try"
+  .x-categoryCard-CategoryCard[href="/section/0JQ5DAnM3wGh0gz1MXnu3L"] {
     @include hide-display();
   }
 
@@ -102,7 +112,7 @@ $podcastShelfIds:
   }
 
   // Audiobooks category on search page
-  // As of Spotify 1.2.26.1187.g36b715a1
+  // As of Spotify 1.2.78.418.gaeeb5ebd
   .x-categoryCard-CategoryCard[href="/genre/0JQ5DAqbMKFETqK4t8f1n3"] {
     @include hide-display();
   }
